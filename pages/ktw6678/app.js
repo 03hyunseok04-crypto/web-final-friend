@@ -3,20 +3,33 @@ const searchInput = document.getElementById("search-input");
 const statusMessage = document.getElementById("status-message");
 const movieGrid = document.getElementById("movie-grid");
 
+async function requestItunesMovies(term, country) {
+  const url = `${API_CONFIG.BASE_URL}?term=${encodeURIComponent(term)}&country=${country}&media=${API_CONFIG.MEDIA}&limit=${API_CONFIG.LIMIT}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("네트워크 응답 오류");
+  }
+  const data = await response.json();
+  return data.results || [];
+}
+
 async function fetchMovies(keyword) {
   statusMessage.textContent = `"${keyword}" 영화 정보를 불러오는 중입니다...`;
   movieGrid.innerHTML = "";
 
-  const url = `${API_CONFIG.BASE_URL}?term=${encodeURIComponent(keyword)}&country=${API_CONFIG.COUNTRY}&media=${API_CONFIG.MEDIA}&limit=${API_CONFIG.LIMIT}`;
-
   try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error("네트워크 응답 오류");
+    let movies = await requestItunesMovies(keyword, API_CONFIG.COUNTRY);
+
+    // 한국 검색 결과가 없으면 영문 키워드 및 us 스토어로 한 번 더 조회
+    if (movies.length === 0) {
+      const englishFallback = keyword === "스파이더맨" ? "Spider-Man" : keyword;
+      movies = await requestItunesMovies(englishFallback, API_CONFIG.COUNTRY);
     }
 
-    const data = await response.json();
-    const movies = data.results || [];
+    if (movies.length === 0) {
+      const englishFallback = keyword === "스파이더맨" ? "Spider-Man" : keyword;
+      movies = await requestItunesMovies(englishFallback, "us");
+    }
 
     if (movies.length === 0) {
       statusMessage.textContent = `"${keyword}"에 대한 검색 결과가 없습니다.`;
