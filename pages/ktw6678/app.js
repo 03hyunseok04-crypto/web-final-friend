@@ -3,8 +3,11 @@ const searchInput = document.getElementById("search-input");
 const statusMessage = document.getElementById("status-message");
 const movieGrid = document.getElementById("movie-grid");
 
+const BASE_URL = "https://itunes.apple.com/search";
+const LIMIT = 20;
+
 async function requestItunesMovies(term, country) {
-  const url = `${API_CONFIG.BASE_URL}?term=${encodeURIComponent(term)}&country=${country}&media=${API_CONFIG.MEDIA}&limit=${API_CONFIG.LIMIT}`;
+  const url = `${BASE_URL}?term=${encodeURIComponent(term)}&country=${country}&media=movie&limit=${LIMIT}`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error("네트워크 응답 오류");
@@ -18,12 +21,11 @@ async function fetchMovies(keyword) {
   movieGrid.innerHTML = "";
 
   try {
-    let movies = await requestItunesMovies(keyword, API_CONFIG.COUNTRY);
+    let movies = await requestItunesMovies(keyword, "kr");
 
-    // 한국 검색 결과가 없으면 영문 키워드 및 us 스토어로 한 번 더 조회
     if (movies.length === 0) {
       const englishFallback = keyword === "스파이더맨" ? "Spider-Man" : keyword;
-      movies = await requestItunesMovies(englishFallback, API_CONFIG.COUNTRY);
+      movies = await requestItunesMovies(englishFallback, "kr");
     }
 
     if (movies.length === 0) {
