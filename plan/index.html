@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기말 프로젝트 기획서 - 스파이더맨 시네마 보드</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 24px 28px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    header .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    header .sub a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section.box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 section.box {
+      margin-bottom: 0;
+    }
+
+    section.box h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    p {
+      margin: 0 0 6px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .preview-card code {
+      display: block;
+      word-break: break-all;
+      font-size: 11px;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .placeholder-box {
+      height: 110px;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .caption {
+      margin-top: 6px;
+      margin-bottom: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sketch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>기말 프로젝트 기획서</h1>
+      <p class="sub">스파이더맨 시네마 보드 / <a href="https://ktw6678.github.io/web-final/">https://ktw6678.github.io/web-final/</a></p>
+    </header>
+
+    <div class="grid-2">
+      <section class="box">
+        <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+        <ul>
+          <li><strong>이름 :</strong> 김태완</li>
+          <li><strong>GitHub 아이디 :</strong> ktw6678</li>
+          <li><strong>사이트 이름 :</strong> 스파이더맨 시네마 보드</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+        <p><strong>한 줄 :</strong> 스파이더맨 시리즈와 영화를 좋아하는 대학 동기들이 함께 보고 고를 수 있는 영화 사이트</p>
+        <ul>
+          <li><strong>보드 :</strong> 스파이더맨 시리즈 및 추천 영화 포스터, 평점 배지, 제목 검색, 정렬, 찜(하트) 기능</li>
+          <li><strong>박스오피스 :</strong> 일별 박스오피스 순위 10편과 포스터, 개봉일, 관객 수 정보</li>
+          <li><strong>상세 :</strong> 선택한 영화의 줄거리, 장르, 상영시간, 원제 등 상세 정보 모달 제공</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="box">
+      <h2>3. 플러스원 페이지 : 영화 관련 도서·코믹스 탐색 페이지</h2>
+      <p>영화를 보고 난 뒤 원작 코믹스나 관련 도서, 추천 콘텐츠를 키워드로 검색해 볼 수 있는 페이지</p>
+      <table>
+        <thead>
+          <tr>
+            <th>API</th>
+            <th>제공기관</th>
+            <th>대표 요청 주소</th>
+            <th>키 이름</th>
+            <th>키 발급 상태</th>
+          </tr>
+        </thead>
+      <tbody>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid-2">
+     <section class="box">
+        <h2>4. 주소창 호출 결과</h2>
+        <div class="preview-card">
+          <code></code>
+          <div class="placeholder-box">call.png (대표 요청 주소 호출 결과 캡처 이미지 위치)</div>
+          <p class="caption">call.png : 대표 요청 주소를 호출했을 때 item 배열에 관련 도서 검색 결과 목록이 정상적으로 반환되는 화면</p>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>5. 화면 스케치</h2>
+        <div class="sketch-grid">
+          <div class="sketch-box">
+            <div class="placeholder-box">sketch-board.jpg<br>(보드 화면 스케치)</div>
+            <p class="caption">보드 : 상단 검색창·정렬 선택 상자·찜 개수 표시와 영화 카드 그리드가 배치된 메인 화면</p>
+          </div>
+          <div class="sketch-box">
+            <div class="placeholder-box">sketch-plusone.jpg<br>(플러스원 페이지 스케치)</div>
+            <p class="caption">플러스원 페이지 : 검색창과 관련 도서·콘텐츠 카드 목록이 나열되는 추가 페이지 화면</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="box">
+        <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+        <ul>
+          <li><strong>누구에게 :</strong> 영화를 같이 보거나 이야기 나누는 목원대학교 동기 및 주변 친구들</li>
+          <li><strong>왜 쓸모 :</strong> 영화 검색·정렬과 박스오피스 확인, 원작·관련 도서 탐색까지 한 사이트에서 바로 이어서 볼 수 있어서</li>
+          <li><strong>받고 싶은 페이지 :</strong> 영화 감상 후 함께 즐길 간식·레시피 추천 페이지 또는 영화 촬영지·명소 소개 페이지</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>7. 13~15주차 일정과 위험, 대안</h2>
+        <ul>
+          <li><strong>일정 :</strong> 13주차 web-final 저장소 설정 및 TMDB·KOBIS fetch 연동 / 14주차 보드·박스오피스·상세·플러스원 페이지 구현 / 15주차 동료와 PR 주고받기 및 최종 배포 점검</li>
+          <li><strong>플러스원 API 키 승인이 늦어질 경우 :</strong> 즉시 발급되는 무료 API(예: Kakao 책 검색 API 또는 식약처 레시피 API)로 교체해 진행한다</li>
+          <li><strong>PR 교환이나 외부 데이터 연동에서 오류가 발생할 경우 :</strong> 기본 보드·박스오피스·상세 기능을 먼저 안정적으로 완성한 뒤 단계적으로 병합한다</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
