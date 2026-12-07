@@ -3,7 +3,7 @@ const searchInput = document.getElementById("search-input");
 const statusMessage = document.getElementById("status-message");
 const movieGrid = document.getElementById("movie-grid");
 
-const TMDB_API_KEY = "621258bda0f384b9f6210d2537bdb14b";
+const TMDB_API_KEY = (typeof KEYS !== "undefined" && KEYS.TMDB_KEY) || "621258bda0f384b9f6210d2537bdb14b";
 const BASE_URL = "https://api.themoviedb.org/3";
 const IMG_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
