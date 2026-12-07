@@ -6,6 +6,14 @@ const movieGrid = document.getElementById("movie-grid");
 const BASE_URL = "https://itunes.apple.com/search";
 const LIMIT = 20;
 
+const KEYWORD_MAP = {
+  "스파이더맨": "Spider-Man",
+  "아이언맨": "Iron Man",
+  "어벤져스": "Avengers",
+  "배트맨": "Batman",
+  "베놈": "Venom"
+};
+
 async function requestItunesMovies(term, country) {
   const url = `${BASE_URL}?term=${encodeURIComponent(term)}&country=${country}&media=movie&limit=${LIMIT}`;
   const response = await fetch(url);
@@ -20,17 +28,17 @@ async function fetchMovies(keyword) {
   statusMessage.textContent = `"${keyword}" 영화 정보를 불러오는 중입니다...`;
   movieGrid.innerHTML = "";
 
-  try {
-    let movies = await requestItunesMovies(keyword, "kr");
+  const mappedTerm = KEYWORD_MAP[keyword] || keyword;
 
-    if (movies.length === 0) {
-      const englishFallback = keyword === "스파이더맨" ? "Spider-Man" : keyword;
-      movies = await requestItunesMovies(englishFallback, "kr");
+  try {
+    let movies = await requestItunesMovies(mappedTerm, "us");
+
+    if (movies.length === 0 && mappedTerm !== keyword) {
+      movies = await requestItunesMovies(keyword, "us");
     }
 
     if (movies.length === 0) {
-      const englishFallback = keyword === "스파이더맨" ? "Spider-Man" : keyword;
-      movies = await requestItunesMovies(englishFallback, "us");
+      movies = await requestItunesMovies(mappedTerm, "kr");
     }
 
     if (movies.length === 0) {
