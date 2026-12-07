@@ -1,8 +1,8 @@
 # 스파이더맨 시네마 보드
 - 한 줄 소개 : 스파이더맨 시리즈와 현재 상영 중 영화를 함께 고르고 살펴볼 수 있는 대학 동기·친구용 영화 보드
 - 만든 사람 : 김태완(ktw6678)
-- 사이트 주소 : https://ktw6678.github.io/web-final2/index.html
-- 저장소 주소 : https://github.com/ktw6678/web-final2
+- 사이트 주소 : https://ktw6678.github.io/web-final/index.html
+- 저장소 주소 : https://github.com/ktw6678/web-final
 - Velog 글 : https://velog.io/@ktw6678/
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
