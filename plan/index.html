@@ -194,8 +194,8 @@
     </div>
 
     <section class="box">
-      <h2>3. 플러스원 페이지 : 영화 관련 도서·코믹스 탐색 페이지</h2>
-      <p>영화를 보고 난 뒤 원작 코믹스나 관련 도서, 추천 콘텐츠를 키워드로 검색해 볼 수 있는 페이지</p>
+      <h2>3. 플러스원 페이지 : 스파이더맨 영화 검색 아카이브 페이지</h2>
+      <p>스파이더맨 및 관련 영화를 키워드로 검색해 포스터, 평점, 개봉일, 줄거리와 상세 페이지 링크를 카드 형태로 살펴보는 페이지</p>
       <table>
         <thead>
           <tr>
@@ -206,25 +206,25 @@
             <th>키 발급 상태</th>
           </tr>
         </thead>
-      <tbody>
+        <tbody>
           <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>TMDB Movie Search API</td>
+            <td>TMDB (The Movie Database)</td>
+            <td>https://api.themoviedb.org/3/search/movie?api_key=621258bda0f384b9f6210d2537bdb14b&amp;query=%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%8D%94%EB%A7%A8&amp;language=ko-KR&amp;include_adult=false</td>
+            <td>TMDB_KEY</td>
+            <td>발급 완료 (pages/ktw6678/keys.js 반영)</td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <div class="grid-2">
-     <section class="box">
+      <section class="box">
         <h2>4. 주소창 호출 결과</h2>
         <div class="preview-card">
-          <code></code>
+          <code>https://api.themoviedb.org/3/search/movie?api_key=621258bda0f384b9f6210d2537bdb14b&amp;query=%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%8D%94%EB%A7%A8&amp;language=ko-KR&amp;include_adult=false</code>
           <div class="placeholder-box">call.png (대표 요청 주소 호출 결과 캡처 이미지 위치)</div>
-          <p class="caption">call.png : 대표 요청 주소를 호출했을 때 item 배열에 관련 도서 검색 결과 목록이 정상적으로 반환되는 화면</p>
+          <p class="caption">call.png : 대표 요청 주소를 호출했을 때 results 배열에 스파이더맨 관련 영화 검색 결과 목록이 정상적으로 반환되는 화면</p>
         </div>
       </section>
 
@@ -237,7 +237,7 @@
           </div>
           <div class="sketch-box">
             <div class="placeholder-box">sketch-plusone.jpg<br>(플러스원 페이지 스케치)</div>
-            <p class="caption">플러스원 페이지 : 검색창과 관련 도서·콘텐츠 카드 목록이 나열되는 추가 페이지 화면</p>
+            <p class="caption">플러스원 페이지 : 검색창과 영화 포스터·평점·개봉일·줄거리 카드 목록이 나열되는 추가 페이지 화면</p>
           </div>
         </div>
       </section>
@@ -248,7 +248,7 @@
         <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
         <ul>
           <li><strong>누구에게 :</strong> 영화를 같이 보거나 이야기 나누는 목원대학교 동기 및 주변 친구들</li>
-          <li><strong>왜 쓸모 :</strong> 영화 검색·정렬과 박스오피스 확인, 원작·관련 도서 탐색까지 한 사이트에서 바로 이어서 볼 수 있어서</li>
+          <li><strong>왜 쓸모 :</strong> 영화 검색·정렬과 박스오피스 확인, 시리즈·키워드별 영화 탐색까지 한 사이트에서 바로 이어서 볼 수 있어서</li>
           <li><strong>받고 싶은 페이지 :</strong> 영화 감상 후 함께 즐길 간식·레시피 추천 페이지 또는 영화 촬영지·명소 소개 페이지</li>
         </ul>
       </section>
